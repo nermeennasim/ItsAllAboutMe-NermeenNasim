@@ -17,6 +17,52 @@ import { Launch, Code, Work } from "@mui/icons-material";
 
 const projects = [
 	{
+		name: "ENDevo · Legacy Readiness OS",
+		description:
+			"Multi-tenant B2B SaaS for enterprise HR, built from a blank repo as founding engineer. Turns a 40-question coaching assessment into a deterministic, auditable platform (5 weighted domains, 4 risk tiers). Per-tenant DynamoDB, S3 and KMS keys, STS-gated access, cross-tenant deny tests in CI, and k-anonymity employer analytics. SOC 2 Type II ready and GDPR-aligned. Secured 2 paying enterprise pilots before launch.",
+		liveLink: "https://endevo.life",
+		sourceCode: "PROPRIETARY",
+		tags: [
+			"TypeScript",
+			"React",
+			"AWS",
+			"DynamoDB",
+			"KMS",
+			"Cognito",
+			"Multi-Tenant SaaS",
+			"SOC 2",
+		],
+	},
+	{
+		name: "ENDevo · Jesse AI Agent",
+		description:
+			"Conversational guide and digital-twin agent on AWS Bedrock that turns 4–6 conversation turns into a downloadable action plan across legal, financial, physical and digital domains. Runs at about $0.0002 per turn (about $2/month per 1,000 members) using model routing: low-cost models for high-volume work, larger models only where needed.",
+		liveLink: "https://endevo.life",
+		sourceCode: "PROPRIETARY",
+		tags: [
+			"Agentic AI",
+			"AWS Bedrock",
+			"LLM",
+			"PostgreSQL",
+			"Conversational AI",
+		],
+	},
+	{
+		name: "ENDevo · My Final Playbook",
+		description:
+			"Consumer companion app to Legacy Readiness OS, with a freemium funnel built around the Jesse score. Passwordless auth with MFA, append-only audit logging and WCAG 2.1 AA front end. Both ENDevo products and the Jesse agent were shipped by one engineer in about 10 months using Claude Code multi-agent workflows: spec-first plans, parallel subagents, and test and security review agents as CI merge gates.",
+		liveLink: "https://endevo.life",
+		sourceCode: "PROPRIETARY",
+		tags: [
+			"React",
+			"TypeScript",
+			"Claude Code",
+			"Multi-Agent",
+			"WCAG 2.1 AA",
+			"B2C",
+		],
+	},
+	{
 		name: "ChainReach AI - Microsoft Hackathon Winner",
 		description:
 			"Top 3 winner at Microsoft's November 2025 AI Innovation Challenge! An Azure-powered AI solution leveraging GPT-4, Azure AI Services, and blockchain technology to revolutionize supply chain transparency and traceability. Built during a 3 AM code review sprint that changed everything.",
