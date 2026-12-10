@@ -1,67 +1,63 @@
 import React, { createContext, useState, useEffect } from "react";
 import type { ReactNode } from "react";
 
-// Theme configuration for portfolio - using your chosen palette
-// Main colors: #09122C (dark navy) #872341 (deep burgundy) #BE3144 (red) #E17564 (coral)
-// Light shades: rgb(184, 33, 50) rgb(210, 102, 90) rgb(242, 178, 140) rgb(246, 222, 216)
+// Theme configuration for portfolio
+// Palette: slate neutrals + indigo (primary) + teal (secondary).
+// Every text/background pair below meets WCAG AA (4.5:1) in its mode.
 const themeConfig = {
 	light: {
-		// Light theme colors - your portfolio brand colors
-		primary: "#09122C", // Dark navy - main brand color
-		secondary: "#BE3144", // Red - secondary brand color
-		background: "#ffffff", // Clean white
-		surface: "rgb(246, 222, 216)", // Light peachy surface from your light shades
-		surfaceLight: "rgb(250, 240, 235)", // Even lighter surface
-		text: "#09122C", // Dark navy text
-		textSecondary: "#872341", // Deep burgundy secondary text
-		border: "rgb(242, 178, 140)", // Light coral border from your shades
-		borderLight: "rgb(248, 200, 180)", // Even lighter border
-		accent: "#E17564", // Coral accent
-		accentLight: "rgb(230, 140, 120)", // Lighter accent
-		tertiary: "#872341", // Deep burgundy
-		tertiaryLight: "rgb(160, 70, 90)", // Lighter tertiary
-		primaryLight: "rgb(25, 40, 80)", // Lighter primary
-		secondaryLight: "rgb(200, 60, 80)", // Lighter secondary
-		success: "#10b981", // Green
-		warning: "#BE3144", // Red warning
-		error: "#872341", // Deep burgundy error
-		inputBg: "#ffffff", // White input background
-		inputBgLight: "rgb(252, 248, 245)", // Light input background
-		inputBorder: "rgb(210, 102, 90)", // Medium coral input border
-		// Additional light shades for variety
-		lightShade1: "rgb(184, 33, 50)", // Deep coral-red
-		lightShade2: "rgb(210, 102, 90)", // Medium coral
-		lightShade3: "rgb(242, 178, 140)", // Light coral
-		lightShade4: "rgb(246, 222, 216)", // Very light peachy
+		primary: "#4F46E5", // indigo-600 (6.3:1 on white)
+		secondary: "#0F766E", // teal-700 (5.5:1 on white)
+		background: "#F8FAFC", // slate-50
+		surface: "#FFFFFF",
+		surfaceLight: "#F1F5F9", // slate-100
+		text: "#0F172A", // slate-900
+		textSecondary: "#475569", // slate-600 (7.6:1)
+		border: "#E2E8F0", // slate-200
+		borderLight: "#F1F5F9",
+		accent: "#0D9488", // teal-600 (decorative / icons)
+		accentLight: "#CCFBF1", // teal-100
+		tertiary: "#7C3AED", // violet-600
+		tertiaryLight: "#EDE9FE",
+		primaryLight: "#E0E7FF", // indigo-100
+		secondaryLight: "#CCFBF1",
+		success: "#059669",
+		warning: "#B45309",
+		error: "#DC2626",
+		inputBg: "#FFFFFF",
+		inputBgLight: "#F8FAFC",
+		inputBorder: "#CBD5E1", // slate-300
+		lightShade1: "rgba(79, 70, 229, 0.12)",
+		lightShade2: "rgba(13, 148, 136, 0.12)",
+		lightShade3: "rgba(79, 70, 229, 0.06)",
+		lightShade4: "rgba(15, 23, 42, 0.04)",
 	},
 	dark: {
-		// Dark theme colors - using your palette inverted
-		primary: "#E17564", // Coral becomes primary in dark
-		secondary: "#BE3144", // Red - keeping consistent
-		background: "#09122C", // Dark navy background
-		surface: "#1a2441", // Darker navy surface (lightened #09122C)
-		surfaceLight: "#243050", // Even lighter surface for dark mode
-		text: "#ffffff", // White text
-		textSecondary: "#E17564", // Coral secondary text
-		border: "#872341", // Deep burgundy border
-		borderLight: "#a0395a", // Lighter border for dark mode
-		accent: "#E17564", // Coral accent
-		accentLight: "#f0a090", // Lighter accent for dark mode
-		tertiary: "#872341", // Deep burgundy
-		tertiaryLight: "#a0395a", // Lighter tertiary for dark mode
-		primaryLight: "#f0a090", // Lighter primary (coral) for dark mode
-		secondaryLight: "#d05060", // Lighter secondary for dark mode
-		success: "#34d399", // Light green
-		warning: "#BE3144", // Red warning
-		error: "#872341", // Deep burgundy error
-		inputBg: "#0f1a35", // Darker navy input background
-		inputBgLight: "#15213a", // Lighter input background for dark mode
-		inputBorder: "#872341", // Deep burgundy input border
-		// Additional shades for dark mode - muted versions of light shades
-		lightShade1: "rgba(184, 33, 50, 0.8)", // Muted deep coral-red
-		lightShade2: "rgba(210, 102, 90, 0.7)", // Muted medium coral
-		lightShade3: "rgba(242, 178, 140, 0.6)", // Muted light coral
-		lightShade4: "rgba(246, 222, 216, 0.5)", // Muted very light peachy
+		primary: "#818CF8", // indigo-400 (6.6:1 on bg)
+		secondary: "#2DD4BF", // teal-400
+		background: "#0B1120",
+		surface: "#131C31",
+		surfaceLight: "#1E293B", // slate-800
+		text: "#F1F5F9", // slate-100
+		textSecondary: "#94A3B8", // slate-400 (7.4:1)
+		border: "#243049",
+		borderLight: "#334155",
+		accent: "#5EEAD4", // teal-300
+		accentLight: "rgba(45, 212, 191, 0.15)",
+		tertiary: "#A78BFA", // violet-400
+		tertiaryLight: "rgba(167, 139, 250, 0.15)",
+		primaryLight: "rgba(129, 140, 248, 0.15)",
+		secondaryLight: "rgba(45, 212, 191, 0.15)",
+		success: "#34D399",
+		warning: "#FBBF24",
+		error: "#F87171",
+		inputBg: "#0F172A",
+		inputBgLight: "#131C31",
+		inputBorder: "#334155",
+		lightShade1: "rgba(129, 140, 248, 0.18)",
+		lightShade2: "rgba(45, 212, 191, 0.18)",
+		lightShade3: "rgba(129, 140, 248, 0.08)",
+		lightShade4: "rgba(241, 245, 249, 0.04)",
 	},
 } as const;
 
@@ -95,6 +91,8 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
 	const [themeMode, setThemeModeState] = useState<ThemeMode>(() => {
 		// Check localStorage first, then default to light theme
 		if (typeof window !== "undefined") {
+			const fromUrl = new URLSearchParams(window.location.search).get("theme");
+			if (fromUrl === "light" || fromUrl === "dark") return fromUrl;
 			const savedTheme = localStorage.getItem("portfolio-theme") as ThemeMode;
 			return savedTheme || defaultTheme;
 		}
@@ -129,8 +127,10 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
 		document.body.className = document.body.className.replace(/theme-\w+/g, "");
 		document.body.classList.add(`theme-${themeMode}`);
 
-		// Set body background color
-		document.body.style.backgroundColor = theme.background;
+		// Drives the CSS tokens in styles/site.css
+		root.dataset.theme = themeMode;
+		const meta = document.querySelector('meta[name="theme-color"]');
+		if (meta) meta.setAttribute("content", themeMode === "dark" ? "#16121F" : "#F6F3FA");
 	}, [themeMode, theme]);
 
 	const toggleTheme = () => {

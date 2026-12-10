@@ -61,7 +61,7 @@ dist
 
 # Gatsby files
 .cache/
-public
+# (not ignoring public/: Vite serves static files such as the resume from it)
 
 # Vite build output
 dist/

@@ -1,0 +1,84 @@
+/* Alternative palettes. Activate with <html data-palette="name"> (or ?palette=name while comparing).
+   index.html sets data-palette="lilac" by default (the chosen palette); "?palette=" with no value shows Ember from site.css. Each palette sets:
+   the always-dark bands (hero, contact), then page tokens for light and dark themes.
+   Text/background pairs were chosen for WCAG AA (4.5:1) on body text. */
+
+/* ---------- Graphite + Blue ---------- */
+[data-palette="graphite"] {
+	--night: #0f1115; --night-2: #181b22; --night-3: #232733;
+	--on-night: #f3f4f6; --on-night-2: #9ca3af; --ember-light: #60a5fa;
+	--glow-rgb: 96, 165, 250; --glow-deep-rgb: 37, 99, 235;
+	--night2-rgb: 24, 27, 34; --on-night-rgb: 243, 244, 246; --ink-rgb: 17, 19, 24;
+}
+[data-palette="graphite"][data-theme="light"] {
+	--bone: #f5f6f8; --paper: #ffffff; --ink: #111318; --ink-2: #4b5563; --ink-3: #6b7280;
+	--accent: #2563eb; --accent-ink: #ffffff; --nav-bg: rgba(255, 255, 255, 0.82);
+}
+[data-palette="graphite"][data-theme="dark"] {
+	--bone: #0f1115; --paper: #181b22; --ink: #f3f4f6; --ink-2: #9ca3af; --ink-3: #7c8492;
+	--accent: #60a5fa; --accent-ink: #0f1115; --nav-bg: rgba(24, 27, 34, 0.78);
+}
+
+/* ---------- Midnight + Emerald ---------- */
+[data-palette="emerald"] {
+	--night: #0b1215; --night-2: #131d21; --night-3: #1d2a2f;
+	--on-night: #eef5f2; --on-night-2: #9db0a9; --ember-light: #34d399;
+	--glow-rgb: 52, 211, 153; --glow-deep-rgb: 4, 120, 87;
+	--night2-rgb: 19, 29, 33; --on-night-rgb: 238, 245, 242; --ink-rgb: 15, 26, 23;
+}
+[data-palette="emerald"][data-theme="light"] {
+	--bone: #f3f6f5; --paper: #fbfcfb; --ink: #0f1a17; --ink-2: #4a5a55; --ink-3: #687872;
+	--accent: #047857; --accent-ink: #ffffff; --nav-bg: rgba(251, 252, 251, 0.82);
+}
+[data-palette="emerald"][data-theme="dark"] {
+	--bone: #0b1215; --paper: #131d21; --ink: #eef5f2; --ink-2: #9db0a9; --ink-3: #7d8f89;
+	--accent: #34d399; --accent-ink: #0b1215; --nav-bg: rgba(19, 29, 33, 0.78);
+}
+
+/* ---------- Rose (plum night + rose pink) ---------- */
+[data-palette="rose"] {
+	--night: #1e1218; --night-2: #2a1922; --night-3: #3a2430;
+	--on-night: #fbeff4; --on-night-2: #c9aebb; --ember-light: #f9a8c9;
+	--glow-rgb: 244, 114, 182; --glow-deep-rgb: 190, 24, 93;
+	--night2-rgb: 42, 25, 34; --on-night-rgb: 251, 239, 244; --ink-rgb: 42, 26, 32;
+}
+[data-palette="rose"][data-theme="light"] {
+	--bone: #fbf3f5; --paper: #fffafb; --ink: #2a1a20; --ink-2: #6b4f5a; --ink-3: #8a6e79;
+	--accent: #be185d; --accent-ink: #ffffff; --nav-bg: rgba(255, 250, 251, 0.82);
+}
+[data-palette="rose"][data-theme="dark"] {
+	--bone: #1e1218; --paper: #2a1922; --ink: #fbeff4; --ink-2: #c9aebb; --ink-3: #a88e9a;
+	--accent: #f9a8c9; --accent-ink: #1e1218; --nav-bg: rgba(42, 25, 34, 0.78);
+}
+
+/* ---------- Lilac (soft violet, muted, not neon) ---------- */
+[data-palette="lilac"] {
+	--night: #16121f; --night-2: #211b2d; --night-3: #2e263e;
+	--on-night: #f6f2fb; --on-night-2: #b5aac7; --ember-light: #c4b5fd;
+	--glow-rgb: 196, 181, 253; --glow-deep-rgb: 109, 64, 160;
+	--night2-rgb: 33, 27, 45; --on-night-rgb: 246, 242, 251; --ink-rgb: 30, 26, 43;
+}
+[data-palette="lilac"][data-theme="light"] {
+	--bone: #f6f3fa; --paper: #fcfafe; --ink: #1e1a2b; --ink-2: #5b5370; --ink-3: #776e8c;
+	--accent: #6d40a0; --accent-ink: #ffffff; --nav-bg: rgba(252, 250, 254, 0.82);
+}
+[data-palette="lilac"][data-theme="dark"] {
+	--bone: #16121f; --paper: #211b2d; --ink: #f6f2fb; --ink-2: #b5aac7; --ink-3: #948aa6;
+	--accent: #c4b5fd; --accent-ink: #16121f; --nav-bg: rgba(33, 27, 45, 0.78);
+}
+
+/* ---------- Navy + Coral ---------- */
+[data-palette="coral"] {
+	--night: #111827; --night-2: #1a2335; --night-3: #263149;
+	--on-night: #f5f7fa; --on-night-2: #a3adbf; --ember-light: #ff8e7a;
+	--glow-rgb: 255, 142, 122; --glow-deep-rgb: 194, 58, 43;
+	--night2-rgb: 26, 35, 53; --on-night-rgb: 245, 247, 250; --ink-rgb: 20, 24, 38;
+}
+[data-palette="coral"][data-theme="light"] {
+	--bone: #fbf7f4; --paper: #ffffff; --ink: #141826; --ink-2: #4d5466; --ink-3: #6b7285;
+	--accent: #c23a2b; --accent-ink: #ffffff; --nav-bg: rgba(255, 255, 255, 0.82);
+}
+[data-palette="coral"][data-theme="dark"] {
+	--bone: #111827; --paper: #1a2335; --ink: #f5f7fa; --ink-2: #a3adbf; --ink-3: #8590a4;
+	--accent: #ff8e7a; --accent-ink: #111827; --nav-bg: rgba(26, 35, 53, 0.78);
+}
